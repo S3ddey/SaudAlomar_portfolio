@@ -139,6 +139,47 @@
       -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.18));
     }
 
+    /* Soft Cursor-Following Ambient Glow (Desktop mouse only) */
+    .cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 720px;
+      height: 720px;
+      margin-left: -360px;
+      margin-top: -360px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background: radial-gradient(
+        circle,
+        rgba(32, 130, 175, 0.28) 0%,
+        rgba(37, 99, 235, 0.14) 32%,
+        rgba(14, 116, 144, 0.06) 54%,
+        transparent 72%
+      );
+      transform: translate3d(-9999px, -9999px, 0);
+      transition: opacity 0.55s var(--ease);
+      will-change: transform, opacity;
+    }
+
+    .cursor-glow.is-active {
+      opacity: 1;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-glow {
+        display: none;
+      }
+    }
+
+    main,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
     h1, h2, h3, h4, .brand-name {
       font-family: "Space Grotesk", "Inter", sans-serif;
       letter-spacing: -0.02em;
@@ -1502,10 +1543,15 @@
         opacity: 1;
         transform: none;
       }
+
+      .cursor-glow {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Sticky Navigation -->
@@ -1929,6 +1975,73 @@
       return item.type === "short"
         ? `https://www.youtube.com/shorts/${id}`
         : `https://www.youtube.com/watch?v=${id}`;
+    }
+
+    /* =========================================
+       Soft Cursor-Following Ambient Glow
+       ========================================= */
+    const cursorGlow = document.getElementById("cursor-glow");
+    const canTrackCursor =
+      cursorGlow &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (canTrackCursor) {
+      let targetX = window.innerWidth * 0.5;
+      let targetY = window.innerHeight * 0.4;
+      let currentX = targetX;
+      let currentY = targetY;
+      let rafId = null;
+      let isVisible = false;
+
+      const renderGlow = () => {
+        const dx = targetX - currentX;
+        const dy = targetY - currentY;
+        currentX += dx * 0.09;
+        currentY += dy * 0.09;
+
+        cursorGlow.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+
+        if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+          rafId = window.requestAnimationFrame(renderGlow);
+        } else {
+          rafId = null;
+        }
+      };
+
+      const scheduleGlow = () => {
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(renderGlow);
+        }
+      };
+
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          if (event.pointerType !== "mouse") return;
+          targetX = event.clientX;
+          targetY = event.clientY;
+          if (!isVisible) {
+            currentX = targetX;
+            currentY = targetY;
+            cursorGlow.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+            cursorGlow.classList.add("is-active");
+            isVisible = true;
+          }
+          scheduleGlow();
+        },
+        { passive: true }
+      );
+
+      document.documentElement.addEventListener("mouseleave", () => {
+        cursorGlow.classList.remove("is-active");
+        isVisible = false;
+      });
+
+      window.addEventListener("blur", () => {
+        cursorGlow.classList.remove("is-active");
+        isVisible = false;
+      });
     }
 
     /* =========================================
