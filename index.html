@@ -22,7 +22,7 @@
   <meta property="og:title" content="Saud Alomar | Creative Video Producer &amp; Digital Content Specialist" />
   <meta
     property="og:description"
-    content="Explore 29 video projects across College Projects, Tutorial Content, Commercial Content, Other Projects, and Content Creator by Saud Alomar."
+    content="Explore 30 video projects across College Projects, Tutorial Content, Commercial Content, Other Projects, and Content Creator by Saud Alomar."
   />
   <meta property="og:image" content="images/profile.jpg" />
   <meta property="og:locale" content="en_US" />
@@ -909,7 +909,7 @@
       filter: brightness(0.84);
     }
 
-    /* Instagram Stylized Fallback Cover (displays only if local image isn't uploaded yet) */
+    /* Social Fallback Cover (displays only if local thumbnail isn't uploaded yet) */
     .ig-cover {
       width: 100%;
       height: 100%;
@@ -1015,6 +1015,11 @@
     .format-badge.ig {
       border-color: rgba(56, 189, 248, 0.65);
       color: var(--sky-light);
+    }
+
+    .format-badge.tt {
+      border-color: rgba(34, 211, 238, 0.65);
+      color: var(--cyan);
     }
 
     .card-body {
@@ -1580,7 +1585,7 @@
 
           <div class="hero-stats" aria-label="Portfolio highlights">
             <div>
-              <div class="stat-value" id="stat-total-projects">29</div>
+              <div class="stat-value" id="stat-total-projects">30</div>
               <div class="stat-label">Curated Projects</div>
             </div>
             <div>
@@ -1663,7 +1668,7 @@
           <span class="section-eyebrow">Selected Library</span>
           <h2 class="section-title">My Projects</h2>
           <p class="section-subtitle">
-            Filter across all five categories. Click any YouTube card to play it right inside the page (lazy-loaded on demand), or tap the Instagram Reel to open it in a new tab.
+            Filter across all five categories. Click any YouTube card to play it right inside the page (lazy-loaded on demand), or tap Instagram Reels and TikTok videos to open them in a new tab.
           </p>
         </div>
 
@@ -1800,7 +1805,7 @@
       <div class="modal-header">
         <div class="modal-meta">
           <span class="modal-category" id="modal-category"></span>
-          <h3 class="modal-title" id="modal-title"></h3>
+          <h3 class="modal-title" id="modal-title" dir="auto"></h3>
         </div>
         <button type="button" class="modal-close" id="modal-close" aria-label="Close video player">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -1830,10 +1835,11 @@
     };
 
     /* =====================================================================
-       PROJECTS DATA (29 Projects, 5 Categories)
+       PROJECTS DATA (30 Projects, 5 Categories)
        - Landscape YouTube: { title: "...", category: "...", type: "video", id: "VIDEO_ID" },
        - YouTube Short:     { title: "...", category: "...", type: "short", id: "VIDEO_ID" },
-       - Instagram Reel:    { title: "...", category: "...", type: "instagram", url: "...", thumb: "images/one-piece-reel.jpg" },
+       - Instagram Reel:    { title: "...", category: "...", type: "instagram", url: "...", thumb: "images/..." },
+       - TikTok Video:      { title: "...", category: "...", type: "tiktok", url: "...", thumb: "images/..." },
        ===================================================================== */
     const CATEGORIES = [
       "All",
@@ -1862,12 +1868,19 @@
       { title: "Start Using Your Free AI Correctly", category: "Tutorial Content", type: "video", id: "LxurqYMSuVw" },
       { title: "Creating AI Videos Using Your Phone", category: "Tutorial Content", type: "short", id: "IjWsgnhYXCg" },
 
-      // --- Commercial Content (5) ---
+      // --- Commercial Content (6) ---
       { title: "Promotional Video about Financial Literacy 1", category: "Commercial Content", type: "video", id: "uifDhfgyP0U" },
       { title: "Promotional Video about Financial Literacy 2", category: "Commercial Content", type: "video", id: "tWEzOgzS7eY" },
       { title: "PGP Crew Motion Graphic", category: "Commercial Content", type: "video", id: "aFWqU_h66lo" },
       { title: "Next Generation in PGP", category: "Commercial Content", type: "video", id: "svtD8dFTabQ" },
       { title: "360 Mary Idema Pew Library", category: "Commercial Content", type: "video", id: "1pHIzgdFl74" },
+      {
+        title: "باقة #جوي_110",
+        category: "Commercial Content",
+        type: "tiktok",
+        url: "https://www.tiktok.com/@mj_alamer/video/7659868027508231445",
+        thumb: "images/tiktok-mj-alamer.jpg"
+      },
 
       // --- Other Projects (6) ---
       { title: "Voice Over 1", category: "Other Projects", type: "video", id: "nI9u0_u6clc" },
@@ -1911,7 +1924,7 @@
     }
 
     function getWatchUrl(item) {
-      if (item.type === "instagram") return item.url;
+      if (item.type === "instagram" || item.type === "tiktok") return item.url;
       const id = extractYouTubeId(item);
       return item.type === "short"
         ? `https://www.youtube.com/shorts/${id}`
@@ -2025,17 +2038,23 @@
       });
     }
 
-    function createIgCoverMarkup() {
+    function createSocialCoverMarkup(isTikTok) {
+      const iconSvg = isTikTok
+        ? `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+             <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+           </svg>`
+        : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+             <rect x="2" y="2" width="20" height="20" rx="5" />
+             <circle cx="12" cy="12" r="4" />
+             <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+           </svg>`;
+      const label = isTikTok ? "TikTok Video" : "Instagram Reel";
       return `
         <div class="ig-cover" data-ig-fallback hidden>
           <div class="ig-icon-ring" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
+            ${iconSvg}
           </div>
-          <span class="ig-label-pill">Instagram Reel</span>
+          <span class="ig-label-pill">${label}</span>
         </div>
       `;
     }
@@ -2044,9 +2063,15 @@
       const safeTitle = escapeHtml(item.title);
       const safeCategory = escapeHtml(item.category);
 
-      if (item.type === "instagram") {
+      if (item.type === "instagram" || item.type === "tiktok") {
+        const isTikTok = item.type === "tiktok";
+        const platformName = isTikTok ? "TikTok" : "Instagram";
+        const defaultThumb = isTikTok ? "images/tiktok-mj-alamer.jpg" : "images/one-piece-reel.jpg";
+        const badgeClass = isTikTok ? "format-badge tt" : "format-badge ig";
+        const badgeText = isTikTok ? "TikTok 9:16 ↗" : "Reel 9:16 ↗";
+        const mediaLabel = isTikTok ? "TikTok video" : "Instagram Reel";
         const safeUrl = escapeHtml(item.url);
-        const safeThumb = escapeHtml(item.thumb || "images/one-piece-reel.jpg");
+        const safeThumb = escapeHtml(item.thumb || defaultThumb);
         const wrapClass = isUnified
           ? "thumb-wrap ratio-16-9 is-vertical-in-unified"
           : "thumb-wrap ratio-9-16";
@@ -2067,7 +2092,7 @@
               data-ig-media
               data-ig-primary
               src="${safeThumb}"
-              alt="${safeTitle} Instagram Reel thumbnail"
+              alt="${safeTitle} ${mediaLabel} thumbnail"
               loading="lazy"
               decoding="async"
             />
@@ -2078,7 +2103,7 @@
               data-ig-media
               data-ig-primary
               src="${safeThumb}"
-              alt="${safeTitle} Instagram Reel thumbnail"
+              alt="${safeTitle} ${mediaLabel} thumbnail"
               loading="lazy"
               decoding="async"
             />
@@ -2090,17 +2115,17 @@
             href="${safeUrl}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="${safeTitle} — ${safeCategory} (opens Instagram Reel in a new tab)"
+            aria-label="${safeTitle} — ${safeCategory} (opens ${mediaLabel} in a new tab)"
           >
             <div class="${wrapClass}" data-ig-wrap>
               ${mediaHtml}
-              ${createIgCoverMarkup()}
-              <span class="format-badge ig">Reel 9:16 ↗</span>
+              ${createSocialCoverMarkup(isTikTok)}
+              <span class="${badgeClass}">${badgeText}</span>
             </div>
             <div class="card-body">
               <span class="card-cat">${safeCategory}</span>
-              <span class="card-title">${safeTitle}</span>
-              <span class="card-action">Open on Instagram ↗</span>
+              <span class="card-title" dir="auto">${safeTitle}</span>
+              <span class="card-action">Open on ${platformName} ↗</span>
             </div>
           </a>
         `;
@@ -2166,7 +2191,7 @@
           </div>
           <div class="card-body">
             <span class="card-cat">${safeCategory}</span>
-            <span class="card-title">${safeTitle}</span>
+            <span class="card-title" dir="auto">${safeTitle}</span>
             <span class="card-action">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
@@ -2217,9 +2242,11 @@
           </div>
         `;
       } else {
-        // "All" view: cleanly group 16:9 widescreen videos and 9:16 vertical Shorts/Reels
+        // "All" view: cleanly group 16:9 widescreen videos and 9:16 vertical Shorts/Reels/TikTok
         const landscape = indexed.filter(({ item }) => item.type === "video");
-        const vertical = indexed.filter(({ item }) => item.type === "short" || item.type === "instagram");
+        const vertical = indexed.filter(
+          ({ item }) => item.type === "short" || item.type === "instagram" || item.type === "tiktok"
+        );
         const sections = [];
 
         if (landscape.length > 0) {
@@ -2240,7 +2267,7 @@
           sections.push(`
             <div class="format-group">
               <div class="format-heading">
-                <h3>Vertical Shorts &amp; Reels</h3>
+                <h3>Vertical Shorts, Reels &amp; TikTok</h3>
                 <span class="format-tag vertical">9:16 · ${vertical.length}</span>
               </div>
               <div class="projects-grid vertical">
