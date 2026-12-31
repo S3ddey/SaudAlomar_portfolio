@@ -10,7 +10,7 @@
   />
   <meta
     name="keywords"
-    content="Saud Alomar, Video Producer, Video Editor, Post-Production, Content Creator, Dammam, Saudi Arabia, Grand Valley State University, AI Video, Motion Graphics"
+    content="Saud Alomar, سعود العمر, Video Producer, Video Editor, Post-Production, Content Creator, Dammam, Saudi Arabia, Grand Valley State University, AI Video, Motion Graphics"
   />
   <meta name="author" content="Saud Alomar" />
   <meta name="theme-color" content="#04091a" />
@@ -26,6 +26,7 @@
   />
   <meta property="og:image" content="images/profile.jpg" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_SA" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -36,11 +37,11 @@
   />
   <meta name="twitter:image" content="images/profile.jpg" />
 
-  <!-- Lightweight Google Fonts (with clean system fallback) -->
+  <!-- Lightweight Google Fonts (Latin + Arabic with clean system fallbacks) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -77,6 +78,13 @@
       --container: 1200px;
       --nav-height: 76px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-body: "Inter", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Space Grotesk", "IBM Plex Sans Arabic", "Inter", sans-serif;
+    }
+
+    html[lang="ar"] {
+      --font-body: "IBM Plex Sans Arabic", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      --font-display: "IBM Plex Sans Arabic", "Space Grotesk", "Inter", sans-serif;
     }
 
     /* =========================================
@@ -103,7 +111,7 @@
     }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-body);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -112,6 +120,29 @@
       overflow-x: clip;
       position: relative;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="ar"] body {
+      line-height: 1.78;
+    }
+
+    /* Preserve connected Arabic letterforms (disable tracking / uppercase in AR) */
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] h4,
+    html[lang="ar"] .brand-name,
+    html[lang="ar"] .section-eyebrow,
+    html[lang="ar"] .rec-badge,
+    html[lang="ar"] .format-tag,
+    html[lang="ar"] .format-badge,
+    html[lang="ar"] .card-cat,
+    html[lang="ar"] .contact-label,
+    html[lang="ar"] .ig-label-pill,
+    html[lang="ar"] .modal-category,
+    html[lang="ar"] .profile-fallback-name {
+      letter-spacing: 0;
+      text-transform: none;
     }
 
     /* Ambient Cinematic Navy-Blue Background Glows */
@@ -181,9 +212,9 @@
     }
 
     h1, h2, h3, h4, .brand-name {
-      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-family: var(--font-display);
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.18;
     }
 
     img {
@@ -214,7 +245,7 @@
     .skip-link {
       position: fixed;
       top: -100px;
-      left: 16px;
+      inset-inline-start: 16px;
       z-index: 2000;
       padding: 10px 18px;
       border-radius: var(--radius-sm);
@@ -317,14 +348,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.75rem;
       min-width: 0;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       min-width: 0;
       flex: 1 1 auto;
     }
@@ -366,7 +397,7 @@
     .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.2;
+      line-height: 1.25;
       min-width: 0;
       overflow: hidden;
     }
@@ -388,16 +419,23 @@
       text-overflow: ellipsis;
     }
 
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.25rem;
       list-style: none;
       flex-shrink: 0;
     }
 
     .nav-links a {
-      padding: 0.5rem 0.9rem;
+      padding: 0.5rem 0.85rem;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 500;
@@ -412,7 +450,7 @@
     }
 
     .nav-links a.nav-cta {
-      margin-left: 0.35rem;
+      margin-inline-start: 0.25rem;
       color: var(--bg-deep);
       background: var(--accent-gradient);
       font-weight: 700;
@@ -424,10 +462,35 @@
       color: var(--bg-deep);
     }
 
+    /* Language Switcher Pill */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      height: 38px;
+      padding: 0 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(37, 99, 235, 0.18);
+      color: var(--sky-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .lang-toggle:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--cyan);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
     .menu-toggle {
       display: none;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       border: 1px solid var(--border);
       align-items: center;
@@ -483,6 +546,7 @@
       font-size: clamp(2.25rem, 5.8vw, 4.55rem);
       font-weight: 700;
       margin-bottom: 0.85rem;
+      padding-bottom: 0.08em;
       background: linear-gradient(125deg, #ffffff 10%, #7dd3fc 52%, #38bdf8 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -558,14 +622,15 @@
     }
 
     .stat-value {
-      font-family: "Space Grotesk", sans-serif;
+      font-family: var(--font-display);
       font-size: 1.65rem;
       font-weight: 700;
       background: var(--accent-gradient);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      line-height: 1.15;
+      line-height: 1.25;
+      unicode-bidi: isolate;
     }
 
     .stat-label {
@@ -747,7 +812,7 @@
     .story-card p {
       color: var(--text-muted);
       font-size: 0.99rem;
-      line-height: 1.78;
+      line-height: 1.82;
     }
 
     /* =========================================
@@ -838,6 +903,7 @@
       background: rgba(37, 99, 235, 0.2);
       border: 1px solid rgba(96, 165, 250, 0.36);
       color: var(--sky-light);
+      unicode-bidi: isolate;
     }
 
     .format-tag.vertical {
@@ -868,7 +934,7 @@
       width: 100%;
       height: 100%;
       min-width: 0;
-      text-align: left;
+      text-align: start;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -1034,7 +1100,7 @@
     .format-badge {
       position: absolute;
       top: 10px;
-      right: 10px;
+      inset-inline-end: 10px;
       z-index: 3;
       padding: 0.22rem 0.58rem;
       border-radius: 6px;
@@ -1046,6 +1112,7 @@
       border: 1px solid rgba(125, 211, 252, 0.28);
       color: var(--text);
       backdrop-filter: blur(6px);
+      direction: ltr;
     }
 
     .format-badge.short {
@@ -1081,11 +1148,11 @@
     }
 
     .card-title {
-      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-family: var(--font-display);
       font-size: 1rem;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.35;
+      line-height: 1.4;
       overflow-wrap: break-word;
     }
 
@@ -1117,7 +1184,8 @@
     .contact-panel::before {
       content: "";
       position: absolute;
-      inset: -120px -120px auto auto;
+      inset-block-start: -120px;
+      inset-inline-end: -120px;
       width: 340px;
       height: 340px;
       background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
@@ -1190,7 +1258,7 @@
       font-size: 0.84rem;
       color: var(--text-dim);
       margin-bottom: 0.35rem;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .contact-value {
@@ -1437,7 +1505,7 @@
       }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
       .container {
         width: min(100% - 1.5rem, var(--container));
       }
@@ -1478,10 +1546,12 @@
       }
 
       .nav-links a.nav-cta {
-        margin-left: 0;
+        margin-inline-start: 0;
         text-align: center;
       }
+    }
 
+    @media (max-width: 720px) {
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -1501,14 +1571,20 @@
       }
     }
 
-    @media (max-width: 460px) {
+    @media (max-width: 480px) {
       .brand-role {
         display: none;
       }
 
       .brand-mark {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
+      }
+
+      .lang-toggle {
+        height: 36px;
+        padding: 0 0.7rem;
+        font-size: 0.8rem;
       }
 
       .hero-actions {
@@ -1567,12 +1643,12 @@
 </head>
 <body>
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
   <!-- Sticky Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#home" class="brand" aria-label="Saud Alomar Home">
+      <a href="#home" class="brand" id="brand-link" aria-label="Saud Alomar Home">
         <span class="brand-mark">
           <img
             id="brand-logo"
@@ -1585,35 +1661,50 @@
           <span class="brand-fallback" id="brand-fallback" aria-hidden="true" hidden>SA</span>
         </span>
         <span class="brand-text">
-          <span class="brand-name">Saud Alomar</span>
-          <span class="brand-role">Video Producer &amp; Content Specialist</span>
+          <span class="brand-name" data-i18n="name">Saud Alomar</span>
+          <span class="brand-role" data-i18n="brandRole">Video Producer &amp; Content Specialist</span>
         </span>
       </a>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Toggle navigation menu"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
+      <div class="header-controls">
+        <nav aria-label="Primary navigation" id="primary-nav-wrap">
+          <ul class="nav-links" id="primary-nav">
+            <li><a href="#home" data-i18n="navHome">Home</a></li>
+            <li><a href="#about" data-i18n="navAbout">About Me</a></li>
+            <li><a href="#vision" data-i18n="navVision">My Vision</a></li>
+            <li><a href="#projects" data-i18n="navProjects">My Projects</a></li>
+            <li><a href="#contact" class="nav-cta" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </nav>
 
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links" id="primary-nav">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Me</a></li>
-          <li><a href="#vision">My Vision</a></li>
-          <li><a href="#projects">My Projects</a></li>
-          <li><a href="#contact" class="nav-cta">Contact</a></li>
-        </ul>
-      </nav>
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language to Arabic"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+          </svg>
+          <span id="lang-toggle-label">عربي</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1624,11 +1715,11 @@
         <div class="reveal is-visible">
           <div class="location-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            Dammam, Saudi Arabia
+            <span data-i18n="location">Dammam, Saudi Arabia</span>
           </div>
-          <h1 class="hero-title">Saud Alomar</h1>
-          <p class="hero-subtitle">Creative Video Producer &amp; Digital Content Specialist</p>
-          <p class="hero-summary">
+          <h1 class="hero-title" data-i18n="name">Saud Alomar</h1>
+          <p class="hero-subtitle" data-i18n="roleTitle">Creative Video Producer &amp; Digital Content Specialist</p>
+          <p class="hero-summary" data-i18n="heroSummary">
             Visual storytelling crafted through precision editing, modern post-production, and AI-enhanced cinematic workflows.
           </p>
 
@@ -1637,25 +1728,25 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
-              Watch My Work
+              <span data-i18n="ctaWork">Watch My Work</span>
             </a>
-            <a href="#contact" class="btn btn-secondary">
+            <a href="#contact" class="btn btn-secondary" data-i18n="ctaContact">
               Contact Me
             </a>
           </div>
 
-          <div class="hero-stats" aria-label="Portfolio highlights">
+          <div class="hero-stats" id="hero-stats" aria-label="Portfolio highlights">
             <div>
               <div class="stat-value" id="stat-total-projects">30</div>
-              <div class="stat-label">Curated Projects</div>
+              <div class="stat-label" data-i18n="statProjects">Curated Projects</div>
             </div>
             <div>
               <div class="stat-value">5</div>
-              <div class="stat-label">Creative Categories</div>
+              <div class="stat-label" data-i18n="statCategories">Creative Categories</div>
             </div>
             <div>
-              <div class="stat-value">16:9 &amp; 9:16</div>
-              <div class="stat-label">Cinema &amp; Vertical Reels</div>
+              <div class="stat-value" dir="ltr">16:9 &amp; 9:16</div>
+              <div class="stat-label" data-i18n="statFormats">Cinema &amp; Vertical Reels</div>
             </div>
           </div>
         </div>
@@ -1671,16 +1762,16 @@
               />
               <div class="profile-fallback" id="profile-fallback" hidden>
                 <span class="profile-fallback-initials" aria-hidden="true">SA</span>
-                <span class="profile-fallback-name">Saud Alomar</span>
+                <span class="profile-fallback-name" data-i18n="name">Saud Alomar</span>
               </div>
               <div class="portrait-caption">
                 <div>
-                  <strong>Saud Alomar</strong>
-                  <span>Film &amp; Video Production · GVSU</span>
+                  <strong data-i18n="name">Saud Alomar</strong>
+                  <span data-i18n="captionDegree">Film &amp; Video Production · GVSU</span>
                 </div>
                 <span class="rec-badge">
                   <span class="rec-dot" aria-hidden="true"></span>
-                  Portfolio
+                  <span data-i18n="captionBadge">Portfolio</span>
                 </span>
               </div>
             </div>
@@ -1700,8 +1791,8 @@
                 <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" />
               </svg>
             </div>
-            <h2>About Me</h2>
-            <p>
+            <h2 data-i18n="aboutTitle">About Me</h2>
+            <p data-i18n="aboutBody">
               A creative Film &amp; Video Production graduate from Grand Valley State University with a love for visual storytelling, especially through editing and post-production. Skilled in various editing platforms and fascinated by the possibilities of artificial intelligence, particularly in enhancing post-production workflows and pushing the limits of cinematic creativity.
             </p>
           </article>
@@ -1713,8 +1804,8 @@
                 <circle cx="12" cy="12" r="3" />
               </svg>
             </div>
-            <h2>My Vision</h2>
-            <p>
+            <h2 data-i18n="visionTitle">My Vision</h2>
+            <p data-i18n="visionBody">
               I aspire to lead in post-production, going beyond the role of an editor to embrace the art of storytelling that shapes narratives with lasting impact. Building on my foundation in traditional editing techniques and my passion for emerging tools like AI, my vision is to create a unique approach that unites emotional resonance with technological innovation. From digital content and short films to narrative series, I focus on projects that spark creative growth and connect deeply with audiences.
             </p>
           </article>
@@ -1726,9 +1817,9 @@
     <section id="projects">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Selected Library</span>
-          <h2 class="section-title">My Projects</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="projectsEyebrow">Selected Library</span>
+          <h2 class="section-title" data-i18n="projectsTitle">My Projects</h2>
+          <p class="section-subtitle" data-i18n="projectsSubtitle">
             Filter across all five categories. Click any YouTube card to play it right inside the page (lazy-loaded on demand), or tap Instagram Reels and TikTok videos to open them in a new tab.
           </p>
         </div>
@@ -1743,9 +1834,9 @@
     <section id="contact">
       <div class="container">
         <div class="glass contact-panel reveal">
-          <span class="section-eyebrow">Get In Touch</span>
-          <h2 class="section-title">Contact</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="contactEyebrow">Get In Touch</span>
+          <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">
             Open to full-time roles, creative collaborations, video editing, and digital content production opportunities across Dammam, the Eastern Province, Riyadh, and remotely.
           </p>
 
@@ -1758,8 +1849,8 @@
                 </svg>
               </div>
               <div class="contact-meta">
-                <span class="contact-label">Email</span>
-                <a class="contact-value" href="mailto:saudalomar97@gmail.com">saudalomar97@gmail.com</a>
+                <span class="contact-label" data-i18n="labelEmail">Email</span>
+                <a class="contact-value" dir="ltr" href="mailto:saudalomar97@gmail.com">saudalomar97@gmail.com</a>
                 <div>
                   <button type="button" class="copy-btn" id="copy-email-btn" data-copy="saudalomar97@gmail.com">
                     Copy email
@@ -1775,7 +1866,7 @@
                 </svg>
               </div>
               <div class="contact-meta">
-                <span class="contact-label">Phone</span>
+                <span class="contact-label" data-i18n="labelPhone">Phone</span>
                 <a class="contact-value" dir="ltr" href="tel:+966550494767">+966 55 049 4767</a>
               </div>
             </div>
@@ -1809,7 +1900,7 @@
                 </svg>
               </div>
               <div class="contact-meta">
-                <span class="contact-label">YouTube</span>
+                <span class="contact-label" data-i18n="labelYouTube">YouTube</span>
                 <a
                   class="contact-value"
                   id="youtube-contact-link"
@@ -1834,8 +1925,8 @@
                 </svg>
               </div>
               <div class="contact-meta">
-                <span class="contact-label">AI Show — YouTube</span>
-                <span class="contact-note">Channel Crew since 2019</span>
+                <span class="contact-label" data-i18n="labelAiShow">AI Show — YouTube</span>
+                <span class="contact-note" data-i18n="noteAiShow">Channel Crew since 2019</span>
                 <span class="contact-value contact-link-text" dir="ltr">
                   https://www.youtube.com/@aishowoo <span aria-hidden="true">↗</span>
                 </span>
@@ -1850,8 +1941,8 @@
                 </svg>
               </div>
               <div class="contact-meta">
-                <span class="contact-label">Location</span>
-                <span class="contact-value">Dammam, Saudi Arabia</span>
+                <span class="contact-label" data-i18n="labelLocation">Location</span>
+                <span class="contact-value" data-i18n="location">Dammam, Saudi Arabia</span>
               </div>
             </div>
           </div>
@@ -1863,13 +1954,13 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="current-year">2026</span> Saud Alomar. All rights reserved.</span>
+      <span id="footer-copy">© 2026 Saud Alomar. All rights reserved.</span>
       <div class="footer-links">
-        <a href="#home">Top</a>
-        <a href="#about">About Me</a>
-        <a href="#vision">My Vision</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-i18n="footerTop">Top</a>
+        <a href="#about" data-i18n="navAbout">About Me</a>
+        <a href="#vision" data-i18n="navVision">My Vision</a>
+        <a href="#projects" data-i18n="navProjects">My Projects</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
       </div>
     </div>
   </footer>
@@ -1897,8 +1988,8 @@
       </div>
       <div class="modal-stage ratio-16-9" id="modal-stage"></div>
       <div class="modal-footer">
-        <span>Having trouble with the embedded player?</span>
-        <a class="modal-yt-link" id="modal-yt-link" href="#" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="modalTrouble">Having trouble with the embedded player?</span>
+        <a class="modal-yt-link" id="modal-yt-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modalOpenYt">
           Open on YouTube ↗
         </a>
       </div>
@@ -1908,87 +1999,271 @@
   <script>
     /* =====================================================================
        SITE CONFIGURATION
-       - Paste your YouTube channel URL inside quotes below to display the
-         YouTube contact card automatically beside LinkedIn and Email.
-         Example: youtubeChannelUrl: "https://www.youtube.com/@YourHandle"
+       - defaultLang: "en" or "ar"
+       - youtubeChannelUrl: Paste your personal YouTube channel URL inside
+         quotes to display its contact card beside LinkedIn and Email.
        ===================================================================== */
     const SITE_CONFIG = {
+      defaultLang: "en",
       youtubeChannelUrl: ""
+    };
+
+    const LANG_STORAGE_KEY = "saud_portfolio_lang";
+
+    /* =====================================================================
+       UI TRANSLATIONS (English & Arabic)
+       ===================================================================== */
+    const I18N = {
+      en: {
+        dir: "ltr",
+        pageTitle: "Saud Alomar | Creative Video Producer & Digital Content Specialist",
+        metaDesc: "Portfolio of Saud Alomar — Creative Video Producer & Digital Content Specialist based in Dammam, Saudi Arabia. Film & Video Production graduate specializing in editing, post-production, and AI-enhanced cinematic storytelling.",
+        skipLink: "Skip to main content",
+        name: "Saud Alomar",
+        brandRole: "Video Producer & Content Specialist",
+        brandAria: "Saud Alomar Home",
+        logoAlt: "Saud Alomar SA logo",
+        profileAlt: "Portrait of Saud Alomar, Creative Video Producer and Digital Content Specialist",
+        navAria: "Primary navigation",
+        menuAria: "Toggle navigation menu",
+        langToggleText: "عربي",
+        langToggleAria: "Switch language to Arabic",
+        navHome: "Home",
+        navAbout: "About Me",
+        navVision: "My Vision",
+        navProjects: "My Projects",
+        navContact: "Contact",
+        location: "Dammam, Saudi Arabia",
+        roleTitle: "Creative Video Producer & Digital Content Specialist",
+        heroSummary: "Visual storytelling crafted through precision editing, modern post-production, and AI-enhanced cinematic workflows.",
+        ctaWork: "Watch My Work",
+        ctaContact: "Contact Me",
+        statsAria: "Portfolio highlights",
+        statProjects: "Curated Projects",
+        statCategories: "Creative Categories",
+        statFormats: "Cinema & Vertical Reels",
+        captionDegree: "Film & Video Production · GVSU",
+        captionBadge: "Portfolio",
+        aboutTitle: "About Me",
+        aboutBody: "A creative Film & Video Production graduate from Grand Valley State University with a love for visual storytelling, especially through editing and post-production. Skilled in various editing platforms and fascinated by the possibilities of artificial intelligence, particularly in enhancing post-production workflows and pushing the limits of cinematic creativity.",
+        visionTitle: "My Vision",
+        visionBody: "I aspire to lead in post-production, going beyond the role of an editor to embrace the art of storytelling that shapes narratives with lasting impact. Building on my foundation in traditional editing techniques and my passion for emerging tools like AI, my vision is to create a unique approach that unites emotional resonance with technological innovation. From digital content and short films to narrative series, I focus on projects that spark creative growth and connect deeply with audiences.",
+        projectsEyebrow: "Selected Library",
+        projectsTitle: "My Projects",
+        projectsSubtitle: "Filter across all five categories. Click any YouTube card to play it right inside the page (lazy-loaded on demand), or tap Instagram Reels and TikTok videos to open them in a new tab.",
+        filterAria: "Filter projects by category",
+        headingWidescreen: "Widescreen & Cinematic Videos",
+        headingVertical: "Vertical Shorts, Reels & TikTok",
+        projectSingular: "Project",
+        projectPlural: "Projects",
+        watchVideo: "Watch Video",
+        openInstagram: "Open on Instagram ↗",
+        openTikTok: "Open on TikTok ↗",
+        playLabel: "Play",
+        opensNewTab: "opens {platform} in a new tab",
+        thumbAltVideo: "{title} video thumbnail",
+        thumbAltVertical: "{title} vertical video thumbnail",
+        thumbAltSocial: "{title} {platform} thumbnail",
+        igPill: "Instagram Reel",
+        ttPill: "TikTok Video",
+        contactEyebrow: "Get In Touch",
+        contactTitle: "Contact",
+        contactSubtitle: "Open to full-time roles, creative collaborations, video editing, and digital content production opportunities across Dammam, the Eastern Province, Riyadh, and remotely.",
+        labelEmail: "Email",
+        labelPhone: "Phone",
+        labelYouTube: "YouTube",
+        labelAiShow: "AI Show — YouTube",
+        noteAiShow: "Channel Crew since 2019",
+        labelLocation: "Location",
+        copyEmail: "Copy email",
+        copied: "Copied!",
+        copyPrompt: "Copy this email address:",
+        footerTop: "Top",
+        footerCopy: "© {year} Saud Alomar. All rights reserved.",
+        modalCloseAria: "Close video player",
+        modalTrouble: "Having trouble with the embedded player?",
+        modalOpenYt: "Open on YouTube ↗",
+        categories: {
+          all: "All",
+          college: "College Projects",
+          tutorial: "Tutorial Content",
+          commercial: "Commercial Content",
+          other: "Other Projects",
+          creator: "Content Creator"
+        }
+      },
+      ar: {
+        dir: "rtl",
+        pageTitle: "سعود العمر | منتج فيديو إبداعي وأخصائي محتوى رقمي",
+        metaDesc: "بورتفوليو سعود العمر — منتج فيديو إبداعي وأخصائي محتوى رقمي في الدمام، المملكة العربية السعودية. خريج إنتاج الأفلام والفيديو ومتخصص في المونتاج وما بعد الإنتاج وتطوير الأعمال بالذكاء الاصطناعي.",
+        skipLink: "الانتقال إلى المحتوى الرئيسي",
+        name: "سعود العمر",
+        brandRole: "منتج فيديو وصانع محتوى رقمي",
+        brandAria: "الصفحة الرئيسية - سعود العمر",
+        logoAlt: "شعار سعود العمر SA",
+        profileAlt: "صورة شخصية لسعود العمر، منتج فيديو إبداعي وأخصائي محتوى رقمي",
+        navAria: "القائمة الرئيسية",
+        menuAria: "فتح أو إغلاق القائمة",
+        langToggleText: "EN",
+        langToggleAria: "التبديل إلى اللغة الإنجليزية",
+        navHome: "الرئيسية",
+        navAbout: "عني",
+        navVision: "رؤيتي",
+        navProjects: "أعمالي",
+        navContact: "تواصل معي",
+        location: "الدمام، المملكة العربية السعودية",
+        roleTitle: "منتج فيديو إبداعي وأخصائي محتوى رقمي",
+        heroSummary: "سرد بصري يُصنع بدقة المونتاج، وأساليب ما بعد الإنتاج الحديثة، وتدفقات عمل سينمائية مدعومة بالذكاء الاصطناعي.",
+        ctaWork: "شاهد أعمالي",
+        ctaContact: "تواصل معي",
+        statsAria: "أبرز أرقام المعرض",
+        statProjects: "مشروع منتقى",
+        statCategories: "فئات إبداعية",
+        statFormats: "سينمائي ومقاطع عمودية",
+        captionDegree: "إنتاج الأفلام والفيديو · GVSU",
+        captionBadge: "بورتفوليو",
+        aboutTitle: "عني",
+        aboutBody: "خريج تخصص إنتاج الأفلام والفيديو من جامعة جراند فالي ستيت (Grand Valley State University)، شغوف بالسرد البصري وخصوصًا من خلال المونتاج ومرحلة ما بعد الإنتاج. متقن للعمل على منصات مونتاج متعددة، ومهتم بإمكانيات الذكاء الاصطناعي، لا سيما في تحسين سير عمل ما بعد الإنتاج وتوسيع حدود الإبداع السينمائي.",
+        visionTitle: "رؤيتي",
+        visionBody: "أطمح إلى الريادة في مجال ما بعد الإنتاج، متجاوزًا دور المحرر إلى فن السرد القصصي الذي يصنع حكايات ذات أثر مستدام. وبالارتكاز على أساسي في تقنيات المونتاج التقليدية وشغفي بالأدوات الناشئة مثل الذكاء الاصطناعي، تتمثل رؤيتي في ابتكار أسلوب فريد يجمع بين العمق العاطفي والابتكار التقني. بدءًا من المحتوى الرقمي والأفلام القصيرة وصولًا إلى السلاسل القصصية، أركّز على المشاريع التي تُحفّز النمو الإبداعي وتلامس الجمهور بعمق.",
+        projectsEyebrow: "مكتبة مختارة",
+        projectsTitle: "أعمالي",
+        projectsSubtitle: "تصفّح وفلتر بين الفئات الخمس. اضغط على أي بطاقة يوتيوب لتشغيل الفيديو داخل الصفحة مباشرةً (تحميل عند الطلب)، أو اضغط على ريل إنستقرام ومقطع تيك توك لفتحهما في تبويب جديد.",
+        filterAria: "تصفية المشاريع حسب الفئة",
+        headingWidescreen: "فيديوهات عريضة وسينمائية",
+        headingVertical: "مقاطع عمودية (Shorts وReels وتيك توك)",
+        projectSingular: "مشروع",
+        projectPlural: "مشاريع",
+        watchVideo: "شاهد الفيديو",
+        openInstagram: "افتح على إنستقرام ↗",
+        openTikTok: "افتح على تيك توك ↗",
+        playLabel: "تشغيل",
+        opensNewTab: "يفتح {platform} في تبويب جديد",
+        thumbAltVideo: "صورة مصغّرة لفيديو {title}",
+        thumbAltVertical: "صورة مصغّرة للمقطع العمودي {title}",
+        thumbAltSocial: "صورة مصغّرة لـ {title} على {platform}",
+        igPill: "ريل إنستقرام",
+        ttPill: "فيديو تيك توك",
+        contactEyebrow: "للتواصل والفرص",
+        contactTitle: "تواصل معي",
+        contactSubtitle: "متاح للوظائف بدوام كامل، والتعاونات الإبداعية، ومشاريع المونتاج وإنتاج المحتوى الرقمي في الدمام والمنطقة الشرقية والرياض، وكذلك عن بُعد.",
+        labelEmail: "البريد الإلكتروني",
+        labelPhone: "الجوال",
+        labelYouTube: "يوتيوب",
+        labelAiShow: "AI Show — يوتيوب",
+        noteAiShow: "ضمن طاقم القناة منذ 2019",
+        labelLocation: "الموقع",
+        copyEmail: "نسخ الإيميل",
+        copied: "تم النسخ!",
+        copyPrompt: "انسخ عنوان البريد الإلكتروني:",
+        footerTop: "الأعلى",
+        footerCopy: "© {year} سعود العمر. جميع الحقوق محفوظة.",
+        modalCloseAria: "إغلاق مشغّل الفيديو",
+        modalTrouble: "تواجه مشكلة في تشغيل الفيديو المضمّن؟",
+        modalOpenYt: "افتح على يوتيوب ↗",
+        categories: {
+          all: "الكل",
+          college: "مشاريع جامعية",
+          tutorial: "محتوى تعليمي",
+          commercial: "محتوى تجاري",
+          other: "مشاريع أخرى",
+          creator: "صانع محتوى"
+        }
+      }
     };
 
     /* =====================================================================
        PROJECTS DATA (30 Projects, 5 Categories)
-       - Landscape YouTube: { title: "...", category: "...", type: "video", id: "VIDEO_ID" },
-       - YouTube Short:     { title: "...", category: "...", type: "short", id: "VIDEO_ID" },
-       - Instagram Reel:    { title: "...", category: "...", type: "instagram", url: "...", thumb: "images/..." },
-       - TikTok Video:      { title: "...", category: "...", type: "tiktok", url: "...", thumb: "images/..." },
+       - category uses keys: "college" | "tutorial" | "commercial" | "other" | "creator"
+       - Edit title / titleAr to customize English or Arabic titles freely.
        ===================================================================== */
-    const CATEGORIES = [
-      "All",
-      "College Projects",
-      "Tutorial Content",
-      "Commercial Content",
-      "Other Projects",
-      "Content Creator"
-    ];
+    const CATEGORY_KEYS = ["all", "college", "tutorial", "commercial", "other", "creator"];
 
     const PROJECTS = [
       // --- College Projects (8) ---
-      { title: "WGVU Behind the Scenes - FVP 226 Project 2", category: "College Projects", type: "video", id: "NBoEwWQqRVk" },
-      { title: "Screen Printing - FVP 125 Project 3", category: "College Projects", type: "video", id: "XCOE4WD4-28" },
-      { title: "Abyssal Titan", category: "College Projects", type: "video", id: "47DAe81ewhQ" },
-      { title: "Amores Perros - Saud Alomar", category: "College Projects", type: "video", id: "2TTol_rbkGw" },
-      { title: "Under Arrest", category: "College Projects", type: "video", id: "X_3uLaThT14" },
-      { title: "UNKNOWING - FVP 226 Project 2", category: "College Projects", type: "video", id: "d6aPzSViaSU" },
-      { title: "W.C. - FVP 125 Project 1", category: "College Projects", type: "video", id: "ctnwhuOANJI" },
-      { title: "STALKER - FVP 125", category: "College Projects", type: "video", id: "alpW0GpFgb8" },
+      { title: "WGVU Behind the Scenes - FVP 226 Project 2", titleAr: "كواليس WGVU - مشروع FVP 226 رقم 2", category: "college", type: "video", id: "NBoEwWQqRVk" },
+      { title: "Screen Printing - FVP 125 Project 3", titleAr: "الطباعة الحريرية - مشروع FVP 125 رقم 3", category: "college", type: "video", id: "XCOE4WD4-28" },
+      { title: "Abyssal Titan", titleAr: "Abyssal Titan", category: "college", type: "video", id: "47DAe81ewhQ" },
+      { title: "Amores Perros - Saud Alomar", titleAr: "Amores Perros - سعود العمر", category: "college", type: "video", id: "2TTol_rbkGw" },
+      { title: "Under Arrest", titleAr: "Under Arrest", category: "college", type: "video", id: "X_3uLaThT14" },
+      { title: "UNKNOWING - FVP 226 Project 2", titleAr: "UNKNOWING - مشروع FVP 226 رقم 2", category: "college", type: "video", id: "d6aPzSViaSU" },
+      { title: "W.C. - FVP 125 Project 1", titleAr: "W.C. - مشروع FVP 125 رقم 1", category: "college", type: "video", id: "ctnwhuOANJI" },
+      { title: "STALKER - FVP 125", titleAr: "STALKER - FVP 125", category: "college", type: "video", id: "alpW0GpFgb8" },
 
       // --- Tutorial Content (5) ---
-      { title: "Make Cartoon in 30 Seconds", category: "Tutorial Content", type: "short", id: "gjT89Ky4bdw" },
-      { title: "How to Shoot a Dolly Shot in 30 Seconds", category: "Tutorial Content", type: "short", id: "ARDJEuyWtr4" },
-      { title: "Remove a Green Screen Tutorial (CapCut)", category: "Tutorial Content", type: "short", id: "jLnYRNEkOdQ" },
-      { title: "Start Using Your Free AI Correctly", category: "Tutorial Content", type: "video", id: "LxurqYMSuVw" },
-      { title: "Creating AI Videos Using Your Phone", category: "Tutorial Content", type: "short", id: "IjWsgnhYXCg" },
+      { title: "Make Cartoon in 30 Seconds", titleAr: "اصنع كرتون في 30 ثانية", category: "tutorial", type: "short", id: "gjT89Ky4bdw" },
+      { title: "How to Shoot a Dolly Shot in 30 Seconds", titleAr: "كيف تصوّر لقطة دوللي في 30 ثانية", category: "tutorial", type: "short", id: "ARDJEuyWtr4" },
+      { title: "Remove a Green Screen Tutorial (CapCut)", titleAr: "شرح إزالة الشاشة الخضراء (CapCut)", category: "tutorial", type: "short", id: "jLnYRNEkOdQ" },
+      { title: "Start Using Your Free AI Correctly", titleAr: "ابدأ استخدام الذكاء الاصطناعي المجاني بشكل صحيح", category: "tutorial", type: "video", id: "LxurqYMSuVw" },
+      { title: "Creating AI Videos Using Your Phone", titleAr: "إنشاء فيديوهات بالذكاء الاصطناعي من جوالك", category: "tutorial", type: "short", id: "IjWsgnhYXCg" },
 
       // --- Commercial Content (6) ---
-      { title: "Promotional Video about Financial Literacy 1", category: "Commercial Content", type: "video", id: "uifDhfgyP0U" },
-      { title: "Promotional Video about Financial Literacy 2", category: "Commercial Content", type: "video", id: "tWEzOgzS7eY" },
-      { title: "PGP Crew Motion Graphic", category: "Commercial Content", type: "video", id: "aFWqU_h66lo" },
-      { title: "Next Generation in PGP", category: "Commercial Content", type: "video", id: "svtD8dFTabQ" },
-      { title: "360 Mary Idema Pew Library", category: "Commercial Content", type: "video", id: "1pHIzgdFl74" },
+      { title: "Promotional Video about Financial Literacy 1", titleAr: "فيديو ترويجي عن الثقافة المالية 1", category: "commercial", type: "video", id: "uifDhfgyP0U" },
+      { title: "Promotional Video about Financial Literacy 2", titleAr: "فيديو ترويجي عن الثقافة المالية 2", category: "commercial", type: "video", id: "tWEzOgzS7eY" },
+      { title: "PGP Crew Motion Graphic", titleAr: "موشن جرافيك فريق PGP", category: "commercial", type: "video", id: "aFWqU_h66lo" },
+      { title: "Next Generation in PGP", titleAr: "الجيل القادم في PGP", category: "commercial", type: "video", id: "svtD8dFTabQ" },
+      { title: "360 Mary Idema Pew Library", titleAr: "جولة 360° لمكتبة Mary Idema Pew", category: "commercial", type: "video", id: "1pHIzgdFl74" },
       {
         title: "باقة #جوي_110",
-        category: "Commercial Content",
+        titleAr: "باقة #جوي_110",
+        category: "commercial",
         type: "tiktok",
         url: "https://www.tiktok.com/@mj_alamer/video/7659868027508231445",
         thumb: "images/tiktok-mj-alamer.jpg"
       },
 
       // --- Other Projects (6) ---
-      { title: "Voice Over 1", category: "Other Projects", type: "video", id: "nI9u0_u6clc" },
-      { title: "Animation Class", category: "Other Projects", type: "video", id: "OwbVQx5nQfI" },
-      { title: "Voice Over 2", category: "Other Projects", type: "video", id: "EnDpIG4Zi3s" },
-      { title: "Ethics in Filmmaking and Video", category: "Other Projects", type: "video", id: "jNi_rK7zvwU" },
-      { title: "Voice Over 3", category: "Other Projects", type: "short", id: "iQwEF-rsWVI" },
-      { title: "Insta360 Short Shot", category: "Other Projects", type: "video", id: "UGdxzH4on_c" },
+      { title: "Voice Over 1", titleAr: "تعليق صوتي 1", category: "other", type: "video", id: "nI9u0_u6clc" },
+      { title: "Animation Class", titleAr: "مشروع مادة التحريك (Animation)", category: "other", type: "video", id: "OwbVQx5nQfI" },
+      { title: "Voice Over 2", titleAr: "تعليق صوتي 2", category: "other", type: "video", id: "EnDpIG4Zi3s" },
+      { title: "Ethics in Filmmaking and Video", titleAr: "أخلاقيات صناعة الأفلام والفيديو", category: "other", type: "video", id: "jNi_rK7zvwU" },
+      { title: "Voice Over 3", titleAr: "تعليق صوتي 3", category: "other", type: "short", id: "iQwEF-rsWVI" },
+      { title: "Insta360 Short Shot", titleAr: "لقطة قصيرة بكاميرا Insta360", category: "other", type: "video", id: "UGdxzH4on_c" },
 
       // --- Content Creator (5) — Replace "Content Creator 1–4" titles directly below ---
       {
         title: "One Piece in Saudi Arabia",
-        category: "Content Creator",
+        titleAr: "ون بيس في السعودية",
+        category: "creator",
         type: "instagram",
         url: "https://www.instagram.com/reel/DekErouPGsU/",
         thumb: "images/one-piece-reel.jpg"
       },
-      { title: "Content Creator 1", category: "Content Creator", type: "short", id: "JI7x8i6mzGs" },
-      { title: "Content Creator 2", category: "Content Creator", type: "video", id: "KLEudxLHbgw" },
-      { title: "Content Creator 3", category: "Content Creator", type: "short", id: "qLjlMA5DCEI" },
-      { title: "Content Creator 4", category: "Content Creator", type: "video", id: "ZB5aHF9v0AM" }
+      { title: "Content Creator 1", titleAr: "صانع محتوى 1", category: "creator", type: "short", id: "JI7x8i6mzGs" },
+      { title: "Content Creator 2", titleAr: "صانع محتوى 2", category: "creator", type: "video", id: "KLEudxLHbgw" },
+      { title: "Content Creator 3", titleAr: "صانع محتوى 3", category: "creator", type: "short", id: "qLjlMA5DCEI" },
+      { title: "Content Creator 4", titleAr: "صانع محتوى 4", category: "creator", type: "video", id: "ZB5aHF9v0AM" }
     ];
 
     /* =========================================
-       Utility Helpers
+       State & Utility Helpers
        ========================================= */
+    function getInitialLang() {
+      try {
+        const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "ar" || saved === "en") return saved;
+      } catch {}
+      return SITE_CONFIG.defaultLang === "ar" ? "ar" : "en";
+    }
+
+    let currentLang = getInitialLang();
+    let activeCategory = "all";
+    let activeModalIndex = null;
+    let copyResetTimer = null;
+
+    function t(key) {
+      return I18N[currentLang][key] ?? I18N.en[key] ?? key;
+    }
+
+    function getCategoryLabel(catKey) {
+      return I18N[currentLang].categories[catKey] || I18N.en.categories[catKey] || catKey;
+    }
+
+    function getProjectTitle(item) {
+      if (currentLang === "ar" && item.titleAr) return item.titleAr;
+      return item.title;
+    }
+
     function escapeHtml(value) {
       return String(value)
         .replace(/&/g, "&amp;")
@@ -2011,6 +2286,16 @@
       return item.type === "short"
         ? `https://www.youtube.com/shorts/${id}`
         : `https://www.youtube.com/watch?v=${id}`;
+    }
+
+    function getProjectCountText(count) {
+      if (currentLang === "ar") {
+        if (count === 1) return `مشروع واحد`;
+        if (count === 2) return `مشروعان`;
+        if (count >= 3 && count <= 10) return `${count} مشاريع`;
+        return `${count} مشروعاً`;
+      }
+      return `${count} ${count === 1 ? t("projectSingular") : t("projectPlural")}`;
     }
 
     /* =========================================
@@ -2157,22 +2442,21 @@
     const statTotal = document.getElementById("stat-total-projects");
     if (statTotal) statTotal.textContent = String(PROJECTS.length);
 
-    let activeCategory = "All";
-
     function renderFilters() {
-      filterBar.innerHTML = CATEGORIES.map((cat) => {
-        const count = cat === "All"
+      filterBar.innerHTML = CATEGORY_KEYS.map((catKey) => {
+        const count = catKey === "all"
           ? PROJECTS.length
-          : PROJECTS.filter((p) => p.category === cat).length;
-        const pressed = cat === activeCategory;
+          : PROJECTS.filter((p) => p.category === catKey).length;
+        const pressed = catKey === activeCategory;
+        const label = getCategoryLabel(catKey);
         return `
           <button
             type="button"
             class="filter-btn"
-            data-category="${escapeHtml(cat)}"
+            data-category="${escapeHtml(catKey)}"
             aria-pressed="${pressed}"
           >
-            <span>${escapeHtml(cat)}</span>
+            <span>${escapeHtml(label)}</span>
             <span class="filter-count">${count}</span>
           </button>
         `;
@@ -2180,7 +2464,7 @@
 
       filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.category || "All";
+          activeCategory = btn.dataset.category || "all";
           renderFilters();
           renderProjects();
         });
@@ -2197,7 +2481,7 @@
              <circle cx="12" cy="12" r="4" />
              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
            </svg>`;
-      const label = isTikTok ? "TikTok Video" : "Instagram Reel";
+      const label = escapeHtml(isTikTok ? t("ttPill") : t("igPill"));
       return `
         <div class="ig-cover" data-ig-fallback hidden>
           <div class="ig-icon-ring" aria-hidden="true">
@@ -2209,21 +2493,29 @@
     }
 
     function createCardMarkup(item, index, isUnified) {
-      const safeTitle = escapeHtml(item.title);
-      const safeCategory = escapeHtml(item.category);
+      const safeTitle = escapeHtml(getProjectTitle(item));
+      const safeCategory = escapeHtml(getCategoryLabel(item.category));
 
       if (item.type === "instagram" || item.type === "tiktok") {
         const isTikTok = item.type === "tiktok";
-        const platformName = isTikTok ? "TikTok" : "Instagram";
+        const platformName = isTikTok
+          ? (currentLang === "ar" ? "تيك توك" : "TikTok")
+          : (currentLang === "ar" ? "إنستقرام" : "Instagram");
         const defaultThumb = isTikTok ? "images/tiktok-mj-alamer.jpg" : "images/one-piece-reel.jpg";
         const badgeClass = isTikTok ? "format-badge tt" : "format-badge ig";
         const badgeText = isTikTok ? "TikTok 9:16 ↗" : "Reel 9:16 ↗";
-        const mediaLabel = isTikTok ? "TikTok video" : "Instagram Reel";
         const safeUrl = escapeHtml(item.url);
         const safeThumb = escapeHtml(item.thumb || defaultThumb);
         const wrapClass = isUnified
           ? "thumb-wrap ratio-16-9 is-vertical-in-unified"
           : "thumb-wrap ratio-9-16";
+        const actionText = escapeHtml(isTikTok ? t("openTikTok") : t("openInstagram"));
+        const altText = escapeHtml(
+          t("thumbAltSocial").replace("{title}", getProjectTitle(item)).replace("{platform}", platformName)
+        );
+        const ariaText = escapeHtml(
+          `${getProjectTitle(item)} — ${getCategoryLabel(item.category)} (${t("opensNewTab").replace("{platform}", platformName)})`
+        );
 
         const mediaHtml = isUnified
           ? `
@@ -2241,7 +2533,7 @@
               data-ig-media
               data-ig-primary
               src="${safeThumb}"
-              alt="${safeTitle} ${mediaLabel} thumbnail"
+              alt="${altText}"
               loading="lazy"
               decoding="async"
             />
@@ -2252,7 +2544,7 @@
               data-ig-media
               data-ig-primary
               src="${safeThumb}"
-              alt="${safeTitle} ${mediaLabel} thumbnail"
+              alt="${altText}"
               loading="lazy"
               decoding="async"
             />
@@ -2264,7 +2556,7 @@
             href="${safeUrl}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="${safeTitle} — ${safeCategory} (opens ${mediaLabel} in a new tab)"
+            aria-label="${ariaText}"
           >
             <div class="${wrapClass}" data-ig-wrap>
               ${mediaHtml}
@@ -2274,7 +2566,7 @@
             <div class="card-body">
               <span class="card-cat">${safeCategory}</span>
               <span class="card-title" dir="auto">${safeTitle}</span>
-              <span class="card-action">Open on ${platformName} ↗</span>
+              <span class="card-action">${actionText}</span>
             </div>
           </a>
         `;
@@ -2285,6 +2577,12 @@
       const thumbUrl = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
       const badgeLabel = isShort ? "Short 9:16" : "16:9";
       const badgeClass = isShort ? "format-badge short" : "format-badge";
+      const altText = escapeHtml(
+        t(isShort ? "thumbAltVertical" : "thumbAltVideo").replace("{title}", getProjectTitle(item))
+      );
+      const ariaText = escapeHtml(
+        `${t("playLabel")} ${getProjectTitle(item)} (${getCategoryLabel(item.category)})`
+      );
 
       const wrapClass = isUnified
         ? (isShort ? "thumb-wrap ratio-16-9 is-vertical-in-unified" : "thumb-wrap ratio-16-9")
@@ -2303,7 +2601,7 @@
           <img
             class="thumb-vertical-fg"
             src="${thumbUrl}"
-            alt="${safeTitle} vertical video thumbnail"
+            alt="${altText}"
             loading="lazy"
             decoding="async"
           />
@@ -2312,7 +2610,7 @@
           <img
             class="thumb-img"
             src="${thumbUrl}"
-            alt="${safeTitle} video thumbnail"
+            alt="${altText}"
             loading="lazy"
             decoding="async"
             width="${isShort ? 360 : 480}"
@@ -2325,7 +2623,7 @@
           type="button"
           class="project-card reveal is-visible"
           data-project-index="${index}"
-          aria-label="Play ${safeTitle} (${safeCategory})"
+          aria-label="${ariaText}"
         >
           <div class="${wrapClass}">
             ${thumbHtml}
@@ -2345,7 +2643,7 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
-              Watch Video
+              ${escapeHtml(t("watchVideo"))}
             </span>
           </div>
         </button>
@@ -2375,15 +2673,15 @@
 
     function renderProjects() {
       const indexed = PROJECTS.map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => activeCategory === "All" || item.category === activeCategory);
+        .filter(({ item }) => activeCategory === "all" || item.category === activeCategory);
 
       // Single category filter: display ALL projects together in one unified grid (no split)
-      if (activeCategory !== "All") {
+      if (activeCategory !== "all") {
         projectsContainer.innerHTML = `
           <div class="format-group">
             <div class="format-heading">
-              <h3>${escapeHtml(activeCategory)}</h3>
-              <span class="format-tag">${indexed.length} ${indexed.length === 1 ? "Project" : "Projects"}</span>
+              <h3>${escapeHtml(getCategoryLabel(activeCategory))}</h3>
+              <span class="format-tag">${escapeHtml(getProjectCountText(indexed.length))}</span>
             </div>
             <div class="projects-grid unified">
               ${indexed.map(({ item, idx }) => createCardMarkup(item, idx, true)).join("")}
@@ -2402,7 +2700,7 @@
           sections.push(`
             <div class="format-group">
               <div class="format-heading">
-                <h3>Widescreen &amp; Cinematic Videos</h3>
+                <h3>${escapeHtml(t("headingWidescreen"))}</h3>
                 <span class="format-tag">16:9 · ${landscape.length}</span>
               </div>
               <div class="projects-grid landscape">
@@ -2416,7 +2714,7 @@
           sections.push(`
             <div class="format-group">
               <div class="format-heading">
-                <h3>Vertical Shorts, Reels &amp; TikTok</h3>
+                <h3>${escapeHtml(t("headingVertical"))}</h3>
                 <span class="format-tag vertical">9:16 · ${vertical.length}</span>
               </div>
               <div class="projects-grid vertical">
@@ -2434,7 +2732,7 @@
       projectsContainer.querySelectorAll("button[data-project-index]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.projectIndex);
-          openModal(PROJECTS[idx], btn);
+          openModal(PROJECTS[idx], idx, btn);
         });
       });
     }
@@ -2451,15 +2749,16 @@
     const modalYtLink = document.getElementById("modal-yt-link");
     let lastFocusedElement = null;
 
-    function openModal(item, triggerEl) {
+    function openModal(item, idx, triggerEl) {
       const ytId = extractYouTubeId(item);
       if (!ytId) return;
 
+      activeModalIndex = idx;
       lastFocusedElement = triggerEl || document.activeElement;
       const isVertical = item.type === "short";
 
-      modalCategory.textContent = item.category;
-      modalTitle.textContent = item.title;
+      modalCategory.textContent = getCategoryLabel(item.category);
+      modalTitle.textContent = getProjectTitle(item);
       modalYtLink.href = getWatchUrl(item);
 
       modalDialog.classList.toggle("is-vertical", isVertical);
@@ -2468,7 +2767,7 @@
 
       const iframe = document.createElement("iframe");
       iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
-      iframe.title = item.title;
+      iframe.title = getProjectTitle(item);
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -2485,6 +2784,7 @@
       if (modal.hidden) return;
       modal.hidden = true;
       modalStage.innerHTML = "";
+      activeModalIndex = null;
       document.body.style.overflow = "";
       if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
         lastFocusedElement.focus();
@@ -2512,15 +2812,88 @@
         const value = copyEmailBtn.dataset.copy || "";
         try {
           await navigator.clipboard.writeText(value);
-          copyEmailBtn.textContent = "Copied!";
+          copyEmailBtn.textContent = t("copied");
           copyEmailBtn.classList.add("copied");
-          setTimeout(() => {
-            copyEmailBtn.textContent = "Copy email";
+          window.clearTimeout(copyResetTimer);
+          copyResetTimer = window.setTimeout(() => {
+            copyEmailBtn.textContent = t("copyEmail");
             copyEmailBtn.classList.remove("copied");
           }, 2200);
         } catch {
-          window.prompt("Copy this email address:", value);
+          window.prompt(t("copyPrompt"), value);
         }
+      });
+    }
+
+    /* =========================================
+       Language Switcher (EN <-> AR / LTR <-> RTL)
+       ========================================= */
+    const langToggleBtn = document.getElementById("lang-toggle");
+    const langToggleLabel = document.getElementById("lang-toggle-label");
+    const brandLink = document.getElementById("brand-link");
+    const brandLogoImg = document.getElementById("brand-logo");
+    const profilePhotoImg = document.getElementById("profile-photo");
+    const primaryNavWrap = document.getElementById("primary-nav-wrap");
+    const heroStatsEl = document.getElementById("hero-stats");
+    const footerCopyEl = document.getElementById("footer-copy");
+    const metaDescEl = document.querySelector('meta[name="description"]');
+
+    function applyLanguage(lang, save = true) {
+      currentLang = lang === "ar" ? "ar" : "en";
+      const dict = I18N[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir;
+      document.title = dict.pageTitle;
+      if (metaDescEl) metaDescEl.setAttribute("content", dict.metaDesc);
+
+      if (save) {
+        try {
+          window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch {}
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      if (langToggleLabel) langToggleLabel.textContent = dict.langToggleText;
+      if (langToggleBtn) langToggleBtn.setAttribute("aria-label", dict.langToggleAria);
+      if (brandLink) brandLink.setAttribute("aria-label", dict.brandAria);
+      if (brandLogoImg) brandLogoImg.setAttribute("alt", dict.logoAlt);
+      if (profilePhotoImg) profilePhotoImg.setAttribute("alt", dict.profileAlt);
+      if (primaryNavWrap) primaryNavWrap.setAttribute("aria-label", dict.navAria);
+      if (menuToggle) menuToggle.setAttribute("aria-label", dict.menuAria);
+      if (heroStatsEl) heroStatsEl.setAttribute("aria-label", dict.statsAria);
+      if (filterBar) filterBar.setAttribute("aria-label", dict.filterAria);
+      if (modalClose) modalClose.setAttribute("aria-label", dict.modalCloseAria);
+
+      const year = String(new Date().getFullYear());
+      if (footerCopyEl) {
+        footerCopyEl.textContent = dict.footerCopy.replace("{year}", year);
+      }
+
+      if (copyEmailBtn && !copyEmailBtn.classList.contains("copied")) {
+        copyEmailBtn.textContent = dict.copyEmail;
+      }
+
+      if (activeModalIndex !== null && !modal.hidden) {
+        const item = PROJECTS[activeModalIndex];
+        modalCategory.textContent = getCategoryLabel(item.category);
+        modalTitle.textContent = getProjectTitle(item);
+      }
+
+      renderFilters();
+      renderProjects();
+    }
+
+    if (langToggleBtn) {
+      langToggleBtn.addEventListener("click", () => {
+        const nextLang = currentLang === "en" ? "ar" : "en";
+        applyLanguage(nextLang, true);
       });
     }
 
@@ -2548,9 +2921,7 @@
     /* =========================================
        Initialize
        ========================================= */
-    document.getElementById("current-year").textContent = String(new Date().getFullYear());
-    renderFilters();
-    renderProjects();
+    applyLanguage(currentLang, false);
   </script>
 </body>
 </html>
