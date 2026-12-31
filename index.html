@@ -1131,7 +1131,7 @@
       margin-top: 2rem;
     }
 
-    .contact-grid.has-youtube .contact-item.contact-location {
+    .contact-grid:not(.has-youtube) .contact-item.contact-location {
       grid-column: 1 / -1;
     }
 
@@ -1164,6 +1164,12 @@
       color: var(--sky-light);
     }
 
+    .contact-item-aishow .contact-icon {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.42), rgba(34, 211, 238, 0.28));
+      border-color: rgba(56, 189, 248, 0.52);
+      color: var(--cyan);
+    }
+
     .contact-meta {
       min-width: 0;
       flex: 1;
@@ -1179,6 +1185,14 @@
       margin-bottom: 0.25rem;
     }
 
+    .contact-note {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-dim);
+      margin-bottom: 0.35rem;
+      line-height: 1.4;
+    }
+
     .contact-value {
       display: inline-block;
       font-size: 0.96rem;
@@ -1189,7 +1203,8 @@
       unicode-bidi: isolate;
     }
 
-    a.contact-value:hover {
+    a.contact-value:hover,
+    a.contact-item:hover .contact-link-text {
       color: var(--sky-light);
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -1471,7 +1486,7 @@
         grid-template-columns: 1fr;
       }
 
-      .contact-grid.has-youtube .contact-item.contact-location {
+      .contact-grid:not(.has-youtube) .contact-item.contact-location {
         grid-column: auto;
       }
 
@@ -1805,6 +1820,27 @@
                 ></a>
               </div>
             </div>
+
+            <a
+              class="contact-item contact-item-aishow"
+              href="https://www.youtube.com/@aishowoo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                  <path d="m10 15 5-3-5-3v6Z" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-label">AI Show — YouTube</span>
+                <span class="contact-note">Channel Crew since 2019</span>
+                <span class="contact-value contact-link-text" dir="ltr">
+                  https://www.youtube.com/@aishowoo <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </a>
 
             <div class="contact-item contact-location">
               <div class="contact-icon" aria-hidden="true">
